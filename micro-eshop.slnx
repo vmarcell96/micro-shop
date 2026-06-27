@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/services/">
+    <Project Path="services/Catalog/Catalog.csproj" />
+  </Folder>
+  <Project Path="aspire/micro-eshop.AppHost/micro-eshop.AppHost.csproj" />
+  <Project Path="aspire/micro-eshop.ServiceDefaults/micro-eshop.ServiceDefaults.csproj" />
+</Solution>
