@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -41,3 +42,23 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
+=======
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOpenApi();
+
+builder.AddServiceDefaults();
+
+builder.AddNpgsqlDbContext<ProductDbContext>(connectionName: "catalogdb");
+builder.Services.AddScoped<ProductService>();
+
+var app = builder.Build();
+
+app.UseMigration();
+
+app.MapProductEndpoints();
+
+app.UseHttpsRedirection();
+
+app.Run();
+>>>>>>> Stashed changes
