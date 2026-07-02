@@ -24,7 +24,11 @@ public static class ProductEndpoints
             "/",
             async (Product product, ProductService service) =>
             {
-                await service.CreateProductAsync(product);
+                var res = await service.CreateProductAsync(product);
+                if (!res)
+                {
+                    return Results.BadRequest($"Product already exists with id:{product.Id}");
+                }
                 return Results.Created($"/products/{product.Id}", product);
             }
         );
@@ -33,11 +37,7 @@ public static class ProductEndpoints
             "/{id:int}",
             async (int id, Product product, ProductService service) =>
             {
-                if (id != product.Id)
-                {
-                    return Results.BadRequest();
-                }
-
+                product.Id = id;
                 var updated = await service.UpdateProductAsync(product);
                 return updated ? Results.NoContent() : Results.NotFound();
             }

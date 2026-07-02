@@ -1,20 +1,20 @@
-@Catalog_HostAddress = https://localhost:52208
+@Catalog_HostAddress = https://localhost:7262/products
 
-GET {{Catalog_HostAddress}}/products
+GET {{Catalog_HostAddress}}/
 Accept: application/json
 
 ###
 
-GET {{Catalog_HostAddress}}/products/10
+GET {{Catalog_HostAddress}}/1
 Accept: application/json
 
 ###
 
-POST {{Catalog_HostAddress}}/products
+POST {{Catalog_HostAddress}}/
 Content-Type: application/json
 
 {
-    "id": 10,
+    "id": 11,
     "name": "New",
     "description": "New product",
     "price": 60.99,
@@ -23,11 +23,10 @@ Content-Type: application/json
 
 ###
 
-PUT {{Catalog_HostAddress}}/products/10
+PUT {{Catalog_HostAddress}}/11
 Content-Type: application/json
 
 {
-    "id": 10,
     "name": "New Updated",
     "description": "New product Updated",
     "price": 50.99,
@@ -36,5 +35,5 @@ Content-Type: application/json
 
 ###
 
-DELETE {{Catalog_HostAddress}}/products/10
-Accept: application/json
+DELETE {{Catalog_HostAddress}}/11
+Content-Type: application/json

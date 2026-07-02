@@ -2,10 +2,19 @@ namespace Catalog.Services;
 
 public class ProductService(ProductDbContext dbContext)
 {
-    public async Task CreateProductAsync(Product product)
+    public async Task<bool> CreateProductAsync(Product product)
     {
+        var doesExist = dbContext.Products.Any(p => p.Id == product.Id);
+
+        if (doesExist)
+        {
+            return false;
+        }
+
         dbContext.Products.Add(product);
         await dbContext.SaveChangesAsync();
+
+        return true;
     }
 
     public async Task<List<Product>> GetProductsAsync()
