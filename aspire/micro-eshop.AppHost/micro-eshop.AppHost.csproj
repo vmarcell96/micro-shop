@@ -12,4 +12,8 @@
     <ProjectReference Include="../../services/Catalog/Catalog.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.5.2" />
+  </ItemGroup>
+
 </Project>
