@@ -2,6 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 builder.AddRedisDistributedCache(connectionName: "cache");
+builder.Services.AddScoped<BasketService>();
 
 builder.Services.AddOpenApi();
 

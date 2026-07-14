@@ -1,6 +1,6 @@
-namespace Basket.models;
+namespace Basket.Models;
 
-class ShoppingCartItem
+public class ShoppingBasketItem
 {
     public int Quantity { get; set; }
     public string Color { get; set; } = null!;
