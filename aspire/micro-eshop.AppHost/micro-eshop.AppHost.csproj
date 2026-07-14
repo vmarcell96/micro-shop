@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../services/Catalog/Catalog.csproj" />
+    <ProjectReference Include="../../services/Basket/Basket.csproj" />
   </ItemGroup>
 
   <ItemGroup>
