@@ -17,8 +17,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
-
 app.MapProductEndpoints();
+
+app.UseHttpsRedirection();
 
 app.Run();

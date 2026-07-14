@@ -15,6 +15,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.MapBasketEndpoints();
+
 app.UseHttpsRedirection();
 
 app.Run();
