@@ -1,52 +1,64 @@
-@Basket_HostAddress = https://localhost:7042/basket
+@Basket_HostAddress = https://localhost:7055/basket
 
-GET {{Basket_HostAddress}}/exampleUserName
+GET {{Basket_HostAddress}}/swn
 Accept: application/json
 
 ###
 
-POST {{Basket_HostAddress}}/
+POST {{Basket_HostAddress}}
 Content-Type: application/json
-
 {
-    "UserName": "exampleUserName",
+    "UserName": "swn",
     "Items": [
         {
-            "Quatity": 2,
-            "Color": "Red",
-            "Price": 0,
-            "ProductId": 1,
-            "ProductName": "Flashlight"
+        "Quantity": 2,
+        "Color": "Red",
+        "Price": 0,
+        "ProductId": 1,
+        "ProductName": "Solar Powered Flashlight"
         },
         {
-            "Quatity": 1,
-            "Color": "Blue",
-            "Price": 0,
-            "ProductId": 2,
-            "ProductName": "Battery"
+        "Quantity": 1,
+        "Color": "Blue",
+        "Price": 0,
+        "ProductId": 2,
+        "ProductName": "Hiking Poles"
         }
     ]
 }
 
 ###
 
-POST {{Basket_HostAddress}}/
+POST {{Basket_HostAddress}}
 Content-Type: application/json
-
 {
-    "UserName": "exampleUserName2",
+    "UserName": "swn",
     "Items": [
         {
-            "Quatity": 4,
-            "Color": "Red",
-            "Price": 500,
-            "ProductId": 1,
-            "ProductName": "Flashlight"
+        "Quantity": 3,
+        "Color": "Red",
+        "Price": 0,
+        "ProductId": 1,
+        "ProductName": "Solar Powered Flashlight"
+        },
+        {
+        "Quantity": 4,
+        "Color": "Blue",
+        "Price": 0,
+        "ProductId": 2,
+        "ProductName": "Hiking Poles"
+        },
+        {
+        "Quantity": 5,
+        "Color": "Blue",
+        "Price": 0,
+        "ProductId": 9,
+        "ProductName": "Camping Tent"
         }
     ]
 }
 
 ###
 
-DELETE {{Basket_HostAddress}}/exampleUserName
+DELETE {{Basket_HostAddress}}/swn
 Content-Type: application/json
