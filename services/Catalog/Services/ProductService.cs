@@ -1,6 +1,9 @@
+using MassTransit;
+using ServiceDefaults.Messaging.Events;
+
 namespace Catalog.Services;
 
-public class ProductService(ProductDbContext dbContext)
+public class ProductService(ProductDbContext dbContext, IBus bus)
 {
     public async Task<bool> CreateProductAsync(Product product)
     {
@@ -27,21 +30,38 @@ public class ProductService(ProductDbContext dbContext)
         return await dbContext.Products.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
     }
 
-    public async Task<bool> UpdateProductAsync(Product product)
+    public async Task UpdateProductAsync(Product updatedProduct, Product inputProduct)
     {
-        var existingProduct = await dbContext.Products.FindAsync(product.Id);
-        if (existingProduct is null)
+        try
         {
-            return false;
+            // update product with new values
+            updatedProduct.Name = inputProduct.Name;
+            updatedProduct.Description = inputProduct.Description;
+            updatedProduct.ImageUrl = inputProduct.ImageUrl;
+            updatedProduct.Price = inputProduct.Price;
+
+            dbContext.Products.Update(updatedProduct);
+            await dbContext.SaveChangesAsync();
+
+            // if price has changed, raise ProductPriceChanged integration event
+            if (updatedProduct.Price != inputProduct.Price)
+            {
+                // Publish product price changed integration event for update basket prices
+                var integrationEvent = new ProductPriceChangedIntegrationEvent
+                {
+                    ProductId = updatedProduct.Id, // Id only comes from db entity
+                    Name = inputProduct.Name,
+                    Description = inputProduct.Description,
+                    Price = inputProduct.Price, //set updated product price
+                    ImageUrl = inputProduct.ImageUrl,
+                };
+                await bus.Publish(integrationEvent);
+            }
         }
-
-        existingProduct.Name = product.Name;
-        existingProduct.Description = product.Description;
-        existingProduct.Price = product.Price;
-        existingProduct.ImageUrl = product.ImageUrl;
-
-        await dbContext.SaveChangesAsync();
-        return true;
+        catch (System.Exception ex)
+        {
+            // TODO
+        }
     }
 
     public async Task<bool> DeleteProductAsync(int id)
