@@ -25,12 +25,16 @@ var rabbitmq = builder
 var catalog = builder
     .AddProject<Projects.Catalog>("Catalog")
     .WithReference(catalogDb)
-    .WaitFor(catalogDb);
+    .WithReference(rabbitmq)
+    .WaitFor(catalogDb)
+    .WaitFor(rabbitmq);
 
 var basket = builder
     .AddProject<Projects.Basket>("Basket")
     .WithReference(cache)
     .WithReference(catalog)
-    .WaitFor(cache);
+    .WithReference(rabbitmq)
+    .WaitFor(cache)
+    .WaitFor(rabbitmq);
 
 builder.Build().Run();
