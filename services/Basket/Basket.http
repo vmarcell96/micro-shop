@@ -1,0 +1,52 @@
+@Basket_HostAddress = https://localhost:7042/basket
+
+GET {{Basket_HostAddress}}/exampleUserName
+Accept: application/json
+
+###
+
+POST {{Basket_HostAddress}}/
+Content-Type: application/json
+
+{
+    "UserName": "exampleUserName",
+    "Items": [
+        {
+            "Quatity": 2,
+            "Color": "Red",
+            "Price": 0,
+            "ProductId": 1,
+            "ProductName": "Flashlight"
+        },
+        {
+            "Quatity": 1,
+            "Color": "Blue",
+            "Price": 0,
+            "ProductId": 2,
+            "ProductName": "Battery"
+        }
+    ]
+}
+
+###
+
+POST {{Basket_HostAddress}}/
+Content-Type: application/json
+
+{
+    "UserName": "exampleUserName2",
+    "Items": [
+        {
+            "Quatity": 4,
+            "Color": "Red",
+            "Price": 500,
+            "ProductId": 1,
+            "ProductName": "Flashlight"
+        }
+    ]
+}
+
+###
+
+DELETE {{Basket_HostAddress}}/exampleUserName
+Content-Type: application/json
