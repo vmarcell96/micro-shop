@@ -6,6 +6,6 @@ public class CatalogApiClient(HttpClient httpClient)
     {
         var response = await httpClient.GetFromJsonAsync<Product>($"/products/{id}");
 
-        return response;
+        return response!;
     }
 }

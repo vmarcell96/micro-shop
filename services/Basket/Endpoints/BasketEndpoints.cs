@@ -23,7 +23,8 @@ public static class BasketEndpoints
             )
             .WithName("GetBasket")
             .Produces<ShoppingBasket>(StatusCodes.Status200OK)
-            .Produces(StatusCodes.Status404NotFound);
+            .Produces(StatusCodes.Status404NotFound)
+            .RequireAuthorization();;
 
         group
             .MapPost(
@@ -35,7 +36,8 @@ public static class BasketEndpoints
                 }
             )
             .WithName("UpdateBasket")
-            .Produces<ShoppingBasket>(StatusCodes.Status201Created);
+            .Produces<ShoppingBasket>(StatusCodes.Status201Created)
+            .RequireAuthorization();;
 
         group
             .MapDelete(
@@ -47,7 +49,8 @@ public static class BasketEndpoints
                 }
             )
             .WithName("DeleteBasket")
-            .Produces<ShoppingBasket>(StatusCodes.Status204NoContent);
+            .Produces<ShoppingBasket>(StatusCodes.Status204NoContent)
+            .RequireAuthorization();;
         ;
 
         return app;

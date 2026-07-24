@@ -58,7 +58,7 @@ public class ProductService(ProductDbContext dbContext, IBus bus)
                 await bus.Publish(integrationEvent);
             }
         }
-        catch (System.Exception ex)
+        catch (System.Exception)
         {
             // TODO
         }

@@ -1,4 +1,4 @@
-@Catalog_HostAddress = https://localhost:7262/products
+@Catalog_HostAddress = https://localhost:7234/products
 
 GET {{Catalog_HostAddress}}/
 Accept: application/json
@@ -12,28 +12,37 @@ Accept: application/json
 
 POST {{Catalog_HostAddress}}/
 Content-Type: application/json
-
 {
-    "id": 11,
-    "name": "New",
-    "description": "New product",
-    "price": 60.99,
+    "id": 10,
+    "name": "NEW Swn Flashlight",
+    "description": "A NEW swn product for outdoor enthusiasts",
+    "price": 59.99,
     "imageUrl": "product10.png"
 }
 
 ###
 
-PUT {{Catalog_HostAddress}}/11
+PUT {{Catalog_HostAddress}}/10
 Content-Type: application/json
-
 {
-    "name": "New Updated",
-    "description": "New product Updated",
-    "price": 50.99,
+    "name": "UPDATED Swn Flashlight",
+    "description": "An UPDATED swn product for outdoor enthusiasts",
+    "price": 19.99,
     "imageUrl": "product10.png"
+}
+
+### update price
+
+PUT {{Catalog_HostAddress}}/1
+Content-Type: application/json
+{
+    "name": "Solar Powered Flashlight",
+    "description": "A fantastic product for outdoor enthusiasts",
+    "price": 5.99,
+    "imageUrl": "product1.png"
 }
 
 ###
 
-DELETE {{Catalog_HostAddress}}/11
+DELETE {{Catalog_HostAddress}}/10
 Content-Type: application/json
