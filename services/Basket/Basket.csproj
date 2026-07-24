@@ -15,4 +15,8 @@
     <ProjectReference Include="../../aspire/micro-eshop.ServiceDefaults/micro-eshop.ServiceDefaults.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="../Catalog/Models/Product.cs" Link="Models/Product.cs" />
+  </ItemGroup>
+
 </Project>

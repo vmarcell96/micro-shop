@@ -16,7 +16,15 @@ var cache = builder
     .WithLifetime(ContainerLifetime.Persistent);
 
 // Projects
-builder.AddProject<Projects.Catalog>("Catalog").WithReference(catalogDb).WaitFor(catalogDb);
-builder.AddProject<Projects.Basket>("Basket").WithReference(cache).WaitFor(cache);
+var catalog = builder
+    .AddProject<Projects.Catalog>("Catalog")
+    .WithReference(catalogDb)
+    .WaitFor(catalogDb);
+
+var basket = builder
+    .AddProject<Projects.Basket>("Basket")
+    .WithReference(cache)
+    .WithReference(catalog)
+    .WaitFor(cache);
 
 builder.Build().Run();

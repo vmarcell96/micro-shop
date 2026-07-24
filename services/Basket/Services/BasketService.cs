@@ -3,7 +3,7 @@ using Microsoft.Extensions.Caching.Distributed;
 
 namespace Basket.Services;
 
-public class BasketService(IDistributedCache cache)
+public class BasketService(IDistributedCache cache, CatalogApiClient catalogApiClient)
 {
     public async Task<Models.ShoppingBasket?> GetBasket(string userName)
     {
@@ -25,6 +25,14 @@ public class BasketService(IDistributedCache cache)
     {
         try
         {
+            // update to lates product information from catalog project
+            foreach (var item in basket.Items)
+            {
+                var product = await catalogApiClient.GetProductById(item.ProductId);
+
+                item.Price = product.Price;
+                item.ProductName = product.Name;
+            }
             // if does not exist it gets created
             await cache.SetStringAsync(basket.UserName, JsonSerializer.Serialize(basket));
         }
