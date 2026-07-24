@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../aspire/micro-eshop.ServiceDefaults/micro-eshop.ServiceDefaults.csproj" />
+    <ProjectReference Include="../Shared.Models/Shared.Models.csproj" />
   </ItemGroup>
 
-</Project
->
+</Project>

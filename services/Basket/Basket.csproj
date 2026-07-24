@@ -13,10 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../aspire/micro-eshop.ServiceDefaults/micro-eshop.ServiceDefaults.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Include="../Catalog/Models/Product.cs" Link="Models/Product.cs" />
+    <ProjectReference Include="../Shared.Models/Shared.Models.csproj" />
   </ItemGroup>
 
 </Project>

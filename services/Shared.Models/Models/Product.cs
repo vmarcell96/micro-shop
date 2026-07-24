@@ -1,4 +1,4 @@
-namespace Catalog.Models;
+namespace Shared.Models;
 
 public class Product
 {
