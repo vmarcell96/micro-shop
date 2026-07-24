@@ -28,14 +28,14 @@ var keycloak = builder
 
 // Projects
 var catalog = builder
-    .AddProject<Projects.Catalog>("catalog")
+    .AddProject<Projects.Catalog>("Catalog")
     .WithReference(catalogDb)
     .WithReference(rabbitmq)
     .WaitFor(catalogDb)
     .WaitFor(rabbitmq);
 
 var basket = builder
-    .AddProject<Projects.Basket>("basket")
+    .AddProject<Projects.Basket>("Basket")
     .WithReference(cache)
     .WithReference(catalog)
     .WithReference(rabbitmq)
