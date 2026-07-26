@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="../../services/Catalog/Catalog.csproj" />
     <ProjectReference Include="../../services/Basket/Basket.csproj" />
+    <ProjectReference Include="../../frontend/WebApp/WebApp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

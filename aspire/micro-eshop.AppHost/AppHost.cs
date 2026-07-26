@@ -44,4 +44,13 @@ var basket = builder
     .WaitFor(rabbitmq)
     .WaitFor(keycloak);
 
+builder
+    .AddProject<Projects.WebApp>("WebApp")
+    .WithExternalHttpEndpoints()
+    .WithReference(cache)
+    .WithReference(catalog)
+    .WithReference(basket)
+    .WaitFor(catalog)
+    .WaitFor(basket);
+
 builder.Build().Run();

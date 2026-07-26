@@ -3,6 +3,7 @@
     <Project Path="services/Catalog/Catalog.csproj" />
     <Project Path="services/Basket/Basket.csproj" />
     <Project Path="services/Shared.Models/Shared.Models.csproj" />
+    <Project Path="frontend/WebApp/WebApp.csproj" />
   </Folder>
   <Project Path="aspire/micro-eshop.AppHost/micro-eshop.AppHost.csproj" />
   <Project Path="aspire/micro-eshop.ServiceDefaults/micro-eshop.ServiceDefaults.csproj" />
