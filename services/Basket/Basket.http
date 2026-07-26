@@ -1,12 +1,15 @@
-@Basket_HostAddress = https://localhost:7055/basket
-
+@Basket_HostAddress = https://localhost:7042/basket
+@accessToken = eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJtYTBjZ1AzaEYwNzJzeDJzU0k1X3hGaUg5dVh4U01seVJfYk14cnNSU2JJIn0.eyJleHAiOjE3ODQ5MDkyNzYsImlhdCI6MTc4NDkwODk3NiwianRpIjoib25ydHJvOjhhYzQ4ZjE2LTNhODctNTEwYi1mMmNhLTEwYjM0ZTk0MmYxZSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvZXNob3AiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiYjA3MTFhMmMtZDE4Yy00MjQzLTg2YTMtODI1ZTg5ZDMzNzE5IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiZXNob3AtY2xpZW50Iiwic2lkIjoiZTNiYmQ5ZjgtZWQ3Ny00YTVkLTg5OGItNzE4ZDZlNTkxYzc0IiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIvKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJkZWZhdWx0LXJvbGVzLXNob3AiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6InRlc3QgdGVzdCIsInByZWZlcnJlZF91c2VybmFtZSI6InRlc3QiLCJnaXZlbl9uYW1lIjoidGVzdCIsImZhbWlseV9uYW1lIjoidGVzdCIsImVtYWlsIjoidGVzdEB0ZXN0LmNvbSJ9.X7Th62kNLDy01Y6MmhoCK6wopGVX2ARNEwiGydKRb5_3SToCdMkKViIouDbtwUEkAh135s_saEs4OlSbzLxI3aqnXoS1aru0gqTac4A8JVICb1xxJ6i9DKXXYsUOI5GVGdjIsEfNdzo6qkdve7D_tbmREk_AdbhA3Xm8R4cQQbz8BGH1pQyB3M9m5aYlqHefamBXMKPf5j0aMdPGFjQYlx7kzE8sTFeTSapAW-NzPYU6zySiyIB9ORs5RaIpb5Gf3WqmWrIf2tWqSMXA9ZRADUiSy-NbOTaeZ1ezt_2Zs1q7uiubwv30y7evFhS1p-pTumJ7GpImSl0vBozXaQvGxQ
 GET {{Basket_HostAddress}}/swn
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ###
 
 POST {{Basket_HostAddress}}
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
 {
     "UserName": "swn",
     "Items": [
@@ -31,6 +34,8 @@ Content-Type: application/json
 
 POST {{Basket_HostAddress}}
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
 {
     "UserName": "swn",
     "Items": [
@@ -62,3 +67,11 @@ Content-Type: application/json
 
 DELETE {{Basket_HostAddress}}/swn
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+
+POST http://localhost:8080/realms/eshop/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=eshop-client&scope=email openid&username=test&password=1234
