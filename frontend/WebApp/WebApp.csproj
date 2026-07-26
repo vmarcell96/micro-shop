@@ -11,4 +11,8 @@
     <ProjectReference Include="../../services/Shared.Models/Shared.Models.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis.OutputCaching" Version="9.5.2" />
+  </ItemGroup>
+
 </Project>

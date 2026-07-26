@@ -47,6 +47,7 @@ var basket = builder
 builder
     .AddProject<Projects.WebApp>("WebApp")
     .WithExternalHttpEndpoints()
+    .WithReference(cache)
     .WithReference(catalog)
     .WithReference(basket)
     .WaitFor(catalog)
